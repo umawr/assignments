@@ -1,14 +1,56 @@
 Sample values:
 
-
-For rpn -> result 
+1. For rpn -> result 
 5 1 2 4 * + 3 + -
 ->
 result = -7
 
-For infix -> rpn -> result
+How it works
+
+INSTRUCTION                                     stack
+
+push 5                                          [5]
+push 1                                          [5, 1]
+push 2                                          [5, 1, 2]
+push 4                                          [5, 1, 2, 4]
+pop 4                                           [5, 1, 2]
+pop 2                                           [5, 1]
+push (2 * 4)                                    [5, 1, 8]
+pop (2 * 4)                                     [5, 1]
+pop 1                                           [5]
+push 1 + (2 * 4)                                [5, 9]
+push 3                                          [5, 9, 3]
+pop 3                                           [5, 9]
+pop (1 + (2 * 4))                               [5]
+push (3 + (1 + (2 * 4)))                        [5, 12]
+pop (3 + (1 + (2 * 4)))                         [5]
+pop 5                                           []
+push (5 - (3 + (1 + (2 * 4))))                  [-7]
+pop (5 - (3 + (1 + (2 * 4)))) which is -7       x`D
+
+2. For infix -> postfix (rpn) -> result
 5 - (1 + 2 * 4 + 3)
 ->
 5 1 2 4 * + 3 + -
 ->
 result = -7
+
+How it works
+
+INSTRUCTION                                     rpn_string                    operator_stack
+push 5                                          [5]                           []
+push -                                          [5]                           [-]
+push (                                          [5]                           [-, (]
+push 1                                          [5, 1]                        [-, (]
+push +                                          [5, 1]                        [-, (, +]
+push 2                                          [5, 1, 2]                     [-, (, +]
+push *                                          [5, 1, 2]                     [-, (, +, *]
+push 4                                          [5, 1, 2, 4]                  [-, (, +, *]
+pop * (to rpn_strign as * > +)                  [5, 1, 2, 4, *]               [-, (, +]
+pop + (to rpn_strign as + = incoming +)         [5, 1, 2, 4, *, +]            [-, (]
+push +                                          [5, 1, 2, 4, *, +]            [-, (, +]
+push 3                                          [5, 1, 2, 4, *, +, 3]         [-, (, +]
+push ) (pop until "(" )                         [5, 1, 2, 4, *, +, 3, +]      [-]
+pop -                                           [5, 1, 2, 4, *, +, 3, +, -]   []
+
+send 5 1 2 4 * + 3 + - to rpn.c                 x`D 

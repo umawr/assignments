@@ -1,0 +1,11 @@
+For rpn -> result 
+5 1 2 4 * + 3 + -
+->
+result = -7
+
+For infix -> rpn -> result
+5 - (1 + 2 * 4 + 3)
+->
+5 1 2 4 * + 3 + -
+->
+result = -7

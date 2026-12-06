@@ -13,7 +13,7 @@ int main()
     char mode_choice[8] = {0};
 
     FILE *input = fopen("input.txt", "r");
-    if (input == NULL)
+    if (input == NULL) // fallback
     {
         perror("Error opening input.txt");
         return 1;
@@ -29,7 +29,6 @@ int main()
     }
     fclose(input);
 
-    // printf("Equation loaded from input.txt: %s\n", buffer);
     printf("What kind of expression is in input.txt\nr = RPN equation, n = normal (infix) equation\n");
     if (fgets(mode_choice, sizeof(mode_choice), stdin) == NULL)
     {
@@ -45,6 +44,7 @@ int main()
         case 'n':
             shunting_yard(buffer, rpn_string);
             printf("RPN: %s\n", rpn_string);
+            
             break;
         default:
             printf("!!Error - pick r or n!!\n");
@@ -55,17 +55,19 @@ int main()
     printf("Result is %d\n", result);
 
     FILE *output = fopen("output.txt", "w");
-    if (output == NULL)
+    if (output == NULL) // fallback
     {
         perror("Error opening output.txt");
         free_stack();
         return 1;
     }
 
-    fprintf(output, "%d\n", result);
+    fprintf(output, "RPN is %s\n", rpn_string);
+    fprintf(output, "Result of expression is %d\n", result);
     fclose(output);
     printf("Result successfully written to output.txt\n");
 
     free_stack();
     return 0;
 }
+
